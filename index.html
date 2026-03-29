@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BI Study Guide – Units 3 & 4</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: #e0e0e0; padding: 24px 16px; min-height: 100vh; }
+  .header { font-size: 15px; color: #ccc; margin-bottom: 20px; line-height: 1.6; max-width: 720px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+  .tab { padding: 8px 20px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: #aaa; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+  .tab.active { background: #2a2a2a; color: #fff; border-color: #555; }
+  .panel { display: none; max-width: 720px; }
+  .panel.active { display: block; }
+  .q-block { border: 1px solid #2a2a2a; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+  .q-header { padding: 14px 16px; cursor: pointer; font-size: 14px; font-weight: 600; color: #e0e0e0; display: flex; justify-content: space-between; align-items: center; background: #161616; transition: background 0.2s; user-select: none; }
+  .q-header:hover { background: #1e1e1e; }
+  .q-header.open { background: #1e1e1e; color: #fff; }
+  .chevron { font-size: 12px; color: #666; transition: transform 0.2s; }
+  .q-header.open .chevron { transform: rotate(180deg); }
+  .q-body { display: none; padding: 16px; background: #121212; border-top: 1px solid #222; font-size: 13.5px; line-height: 1.75; color: #ccc; }
+  .q-body.open { display: block; }
+  .q-body h4 { color: #fff; font-size: 13px; font-weight: 600; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .q-body p { margin-bottom: 10px; }
+  .q-body ul { padding-left: 18px; margin-bottom: 10px; }
+  .q-body ul li { margin-bottom: 5px; }
+  .q-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .q-body th { background: #1e1e1e; color: #fff; padding: 7px 10px; text-align: left; border: 1px solid #2a2a2a; }
+  .q-body td { padding: 7px 10px; border: 1px solid #222; color: #bbb; }
+  .q-body td:first-child { color: #e0e0e0; font-weight: 500; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; background: #2a2a2a; color: #888; font-weight: 600; letter-spacing: 0.05em; }
+  code { background: #1e1e1e; color: #a8d8a8; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  Exam-focused answers for all questions. Click any question to expand. Keep answers concise — these are 12-mark format.
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('u3')">Unit 3 — Building the BI Project</div>
+  <div class="tab" onclick="switchTab('u4')">Unit 4 — Reporting & Authoring</div>
+</div>
+
+<!-- UNIT 3 -->
+<div class="panel active" id="u3">
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q1(A). Steps involved in planning a BI project + resources required <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <h4>Planning Steps</h4>
+      <ul>
+        <li><strong>Define scope & objectives</strong> — Identify business goals, KPIs, and boundaries of the project.</li>
+        <li><strong>Feasibility study</strong> — Check technical, financial, and timeline viability.</li>
+        <li><strong>Stakeholder identification</strong> — Executives, analysts, IT staff, and end users each have different needs.</li>
+        <li><strong>Requirements gathering</strong> — Collect detailed needs via interviews, surveys, and workshops.</li>
+        <li><strong>Architecture & technology selection</strong> — Choose ETL tools, data warehouse, and BI front-end (e.g., Power BI, Cognos).</li>
+        <li><strong>Project plan & timeline</strong> — Define milestones, assign resources, and document risks.</li>
+        <li><strong>Review & approval</strong> — Get formal sign-off from sponsors before execution.</li>
+      </ul>
+      <h4>Project Resources Required</h4>
+      <table>
+        <tr><th>Category</th><th>Examples</th></tr>
+        <tr><td>Human</td><td>BI architect, ETL developer, data modeller, business analyst, QA tester</td></tr>
+        <tr><td>Data</td><td>Source data, metadata dictionaries, data quality reports</td></tr>
+        <tr><td>Technology</td><td>Data warehouse server, ETL platform, BI tool licenses</td></tr>
+        <tr><td>Financial</td><td>Licensing, infrastructure, training, vendor fees</td></tr>
+        <tr><td>Time</td><td>Dev sprints, UAT window, go-live cutover</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q1(B). Process of collecting user requirements + techniques used <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <h4>Collection Process</h4>
+      <ul>
+        <li><strong>Identify stakeholder groups</strong> — Executives, managers, analysts, operational staff, IT.</li>
+        <li><strong>Elicit requirements</strong> — Use the techniques below for each group.</li>
+        <li><strong>Document requirements</strong> — Record report name, purpose, KPIs, dimensions, filters, data source, refresh frequency.</li>
+        <li><strong>Validate & prioritize</strong> — Check completeness, resolve conflicts, use MoSCoW method.</li>
+        <li><strong>Sign-off</strong> — Stakeholders formally approve before development begins.</li>
+      </ul>
+      <h4>Techniques</h4>
+      <table>
+        <tr><th>Technique</th><th>Description</th><th>Best For</th></tr>
+        <tr><td>Interviews</td><td>One-on-one sessions with stakeholders</td><td>Deep insight from key users</td></tr>
+        <tr><td>JAD Sessions</td><td>Group workshop to define requirements collaboratively</td><td>Resolving cross-department conflicts</td></tr>
+        <tr><td>Questionnaires</td><td>Written surveys sent to many users</td><td>Large or distributed user groups</td></tr>
+        <tr><td>Observation</td><td>Analyst shadows user during their workday</td><td>Discovering unstated/implicit needs</td></tr>
+        <tr><td>Prototyping</td><td>Wireframe/mockup shown to users for feedback</td><td>Validating understanding visually</td></tr>
+        <tr><td>Existing reports review</td><td>Study current Excel/legacy reports in use</td><td>Understanding current data usage</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q2(A). BI Requirement Validation — importance and steps <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <h4>What is it?</h4>
+      <p>Requirement validation verifies that collected requirements are complete, consistent, unambiguous, and technically feasible before development starts.</p>
+      <h4>Importance</h4>
+      <ul>
+        <li>Prevents building reports users will reject due to wrong business logic.</li>
+        <li>Surfaces data gaps early (e.g., a metric was requested but doesn't exist in source systems).</li>
+        <li>Avoids costly rework after development begins.</li>
+        <li>Prevents scope creep and timeline overruns.</li>
+      </ul>
+      <h4>Steps</h4>
+      <ul>
+        <li><strong>Completeness review</strong> — Are all KPIs, filters, time dimensions, and user roles captured?</li>
+        <li><strong>Consistency check</strong> — Resolve conflicting definitions (e.g., "revenue" meaning different things to Finance vs Sales).</li>
+        <li><strong>Data traceability</strong> — Trace every required measure to an actual column in a source table.</li>
+        <li><strong>Business logic check</strong> — Confirm calculation rules with SMEs (e.g., is profit before or after tax?).</li>
+        <li><strong>Prototype walkthrough</strong> — Walk users through a wireframe; they physically point out what's wrong.</li>
+        <li><strong>Feasibility check</strong> — Ensure the architecture can actually deliver what's promised.</li>
+        <li><strong>Prioritization</strong> — Apply MoSCoW: Must have / Should have / Could have / Won't have.</li>
+        <li><strong>Formal sign-off</strong> — Validated BRD document approved by the project sponsor.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q2(B). BI Design and Development process with examples <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <h4>Design Phase</h4>
+      <ul>
+        <li><strong>Conceptual design</strong> — Create a high-level data model. Example: Star schema with SALES_FACT connected to TIME_DIM, PRODUCT_DIM, STORE_DIM.</li>
+        <li><strong>Logical design</strong> — Define PKs, FKs, indexes. Handle Slowly Changing Dimensions (SCDs).</li>
+        <li><strong>Physical design</strong> — Partitioning, indexing, materialized views for performance.</li>
+        <li><strong>Report/dashboard design</strong> — Wireframes defining charts, filters, and navigation flow.</li>
+      </ul>
+      <h4>Development Phase</h4>
+      <ul>
+        <li><strong>ETL development</strong> — Build extract, transform, load pipelines. Example: Nightly pull from ERP → currency conversion → load to warehouse.</li>
+        <li><strong>Data warehouse population</strong> — Initial historical load + incremental daily loads.</li>
+        <li><strong>Report development</strong> — Build reports in Power BI / Cognos. Example: crosstab of quarterly sales by region and product.</li>
+        <li><strong>Unit testing</strong> — Verify each ETL job and report against known expected values.</li>
+        <li><strong>Integration testing</strong> — Run the full pipeline end-to-end.</li>
+        <li><strong>UAT</strong> — End users validate reports against real data; defects logged and fixed.</li>
+        <li><strong>Deployment & training</strong> — Go-live, user training, documentation.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- UNIT 4 -->
+<div class="panel" id="u4">
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q3(A). Relational vs Multidimensional data models in reporting <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <p><strong>Relational model</strong> uses normalized tables (3NF) linked by JOINs — designed for OLTP. <strong>Multidimensional model</strong> uses star/snowflake schema — designed for OLAP and BI reporting.</p>
+      <table>
+        <tr><th>Feature</th><th>Relational</th><th>Multidimensional</th></tr>
+        <tr><td>Structure</td><td>Normalized tables (3NF)</td><td>Star / snowflake schema</td></tr>
+        <tr><td>Primary use</td><td>OLTP (transactions)</td><td>OLAP (analytics, BI)</td></tr>
+        <tr><td>Query language</td><td>SQL with JOINs</td><td>MDX or drag-and-drop</td></tr>
+        <tr><td>Performance</td><td>Slow for aggregations</td><td>Fast — pre-aggregated cubes</td></tr>
+        <tr><td>Redundancy</td><td>Minimal (normalized)</td><td>Intentional (for speed)</td></tr>
+        <tr><td>User-friendliness</td><td>Needs SQL knowledge</td><td>Business users can navigate</td></tr>
+        <tr><td>Example</td><td>CUSTOMERS → ORDERS → ORDER_ITEMS (3 JOINs to get revenue)</td><td>SALES_FACT + TIME_DIM + PRODUCT_DIM (drag & drop)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q3(B). Types of reports: List, Crosstab, Chart, Map, Financial <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <ul>
+        <li><strong>List report</strong> — Displays one row per record in tabular format. Example: All customers who ordered in March 2024, showing name, city, date, and value. Used for operational/detail-level reporting.</li>
+        <li><strong>Crosstab report</strong> — Two-dimensional grid. Rows and columns are both dimensions; cells hold aggregated values. Example: Rows = Product Categories, Columns = Q1–Q4, Cells = Revenue. Good for comparing two dimensions simultaneously.</li>
+        <li><strong>Chart report</strong> — Visual representations (bar, line, pie, scatter). Example: Line chart of month-over-month website traffic showing seasonal peaks. Best for executive dashboards where trends matter more than exact numbers.</li>
+        <li><strong>Map report</strong> — Data overlaid on a geographic map using colour intensity (choropleth) or bubble sizes. Example: Indian states shaded by total sales — darker = higher revenue. Useful for regional sales analysis and logistics planning.</li>
+        <li><strong>Financial report</strong> — Highly formatted, structured documents for accounting. Example: P&L statement with Revenue, COGS, Gross Profit, EBITDA, and Net Profit rows — each with subtotals and % of revenue columns. Requires precise formatting, indentation, and conditional calculations (losses in parentheses).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q4(A). Data grouping, sorting, and filtering in reports with examples <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <h4>Grouping</h4>
+      <p>Organizes report rows into logical clusters by a shared attribute value, with a summary at the end of each group.</p>
+      <p><strong>Example:</strong> Sales report grouped by Region — one section for North, South, East, West. Each section ends with "Region Total: ₹X". Multi-level grouping is also possible: Region → City → Individual transactions.</p>
+      <h4>Sorting</h4>
+      <p>Arranges rows in ascending or descending order by one or more columns.</p>
+      <p><strong>Example:</strong> Top-10 products report sorted by Revenue descending — best-selling product appears first. Multi-column sort: first by Region (A–Z), then within each region by Revenue (high to low).</p>
+      <h4>Filtering</h4>
+      <p>Restricts data to only rows matching specified conditions.</p>
+      <ul>
+        <li><strong>Detail filter (row-level):</strong> Show only orders where Status = 'Shipped' and Amount > ₹50,000.</li>
+        <li><strong>Summary filter (group-level):</strong> Show only regions where total sales exceed ₹10 lakhs.</li>
+        <li><strong>Prompt filter (interactive):</strong> User selects a date range or region from a dropdown before the report runs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-header" onclick="toggle(this)">Q4(B). Conditional formatting + adding summary lines in reports <span class="chevron">▼</span></div>
+    <div class="q-body">
+      <div class="tag">12 MARKS</div>
+      <h4>Conditional Formatting</h4>
+      <p>Automatically changes a cell's background colour, font colour, or style based on its data value — turning a static table into a visual signal system.</p>
+      <p><strong>Example:</strong> Sales "Attainment %" column formatted as:</p>
+      <ul>
+        <li>Below 80% → Red background, white text</li>
+        <li>80–99% → Amber background</li>
+        <li>100% and above → Green background</li>
+      </ul>
+      <p>A manager can instantly see who needs coaching without scanning every number. In IBM Cognos, this is done via the <code>Style Variable</code> feature. In Power BI, via Format → Conditional Formatting.</p>
+      <p>Multiple conditions can be stacked — e.g., if revenue &lt; ₹5L AND growth &lt; 0%, apply bold red.</p>
+      <h4>Summary Lines</h4>
+      <p>Display aggregate calculations (SUM, AVG, COUNT, MIN, MAX) at the end of a group or the full report.</p>
+      <ul>
+        <li><strong>Group-level summary:</strong> Each Department section ends with "Department Total: ₹12,40,000".</li>
+        <li><strong>Overall summary:</strong> "Grand Total: ₹68,00,000" at the bottom of the full report.</li>
+      </ul>
+      <p><strong>In IBM Cognos Report Studio:</strong> Right-click the column footer → Add Summary → choose aggregation type (SUM for revenue, COUNT for orders, AVG for deal size).</p>
+      <p><strong>Combined example:</strong> Regional sales report — each region section ends with a coloured summary row (green if &gt; ₹25L, amber if ₹15–25L, red if &lt; ₹15L). Grand total at bottom is bold with dark blue background.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(header) {
+    header.classList.toggle('open');
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+  }
+  function switchTab(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
